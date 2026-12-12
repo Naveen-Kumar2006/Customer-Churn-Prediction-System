@@ -3,14 +3,12 @@ from sklearn.preprocessing import StandardScaler, OneHotEncoder
 
 
 def get_preprocessor():
-
     numerical_columns = [
         "SeniorCitizen",
         "tenure",
         "MonthlyCharges",
         "TotalCharges"
     ]
-
     categorical_columns = [
         "gender",
         "Partner",
