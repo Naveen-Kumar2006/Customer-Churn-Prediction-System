@@ -1,0 +1,26 @@
+# Virtual environments
+.venv/
+venv/
+
+# Git
+.git/
+
+# Notebooks and datasets
+notebooks/
+data/
+*.ipynb
+
+# Tests
+test/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment files
+.env
+
+# IDE
+.vscode/
+.idea/
