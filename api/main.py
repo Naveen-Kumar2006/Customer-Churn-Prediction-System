@@ -7,3 +7,15 @@ app.include_router(router)
 @app.get("/")
 def home():
     return {"Message":"Hi from ML MODEL"}
+
+@app.get('/health_check')
+def health():
+    return {"Message:""I have good health" }
+
+@app.get("/model-info")
+def model_info():
+    return {
+        "model_name": "RandomForestClassifier",
+        "model_version": "1.0.0",
+        "framework": "scikit-learn"
+    }
