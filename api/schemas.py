@@ -20,3 +20,8 @@ class CustomerData(BaseModel):
     PaymentMethod: Literal["Electronic check","Mailed check","Bank transfer (automatic)","Credit card (automatic)"]
     MonthlyCharges: float=Field(ge=0)
     TotalCharges: float=Field(ge=0)
+
+class PredictionResponse(BaseModel):
+    prediction:Literal[0,1]
+    churn_probability:float=Field(ge=0,le=1)
+    result:Literal["Churn","No Churn"]
