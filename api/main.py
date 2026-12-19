@@ -8,9 +8,9 @@ app.include_router(router)
 def home():
     return {"Message":"Hi from ML MODEL"}
 
-@app.get('/health_check')
+@app.get("/health_check")
 def health():
-    return {"Message:""I have good health" }
+    return {"status": "healthy"}
 
 @app.get("/model-info")
 def model_info():

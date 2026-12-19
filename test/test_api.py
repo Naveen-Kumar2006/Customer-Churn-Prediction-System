@@ -34,9 +34,9 @@ def test_predict_endpoint():
     assert response.status_code == 200
     result = response.json()
 
-    assert "prediction" in result
-    assert "churn_probability" in result
-    assert "result" in result
+    assert result["prediction"] in [0,1]
+    assert 0 <= result["churn_probability"] <= 1
+    assert result["result"] in ["Churn", "No Churn"]
 
 
 def test_invalid_customer_input():
@@ -53,3 +53,13 @@ def test_missing_customer_field():
 
     response = client.post("/predict", json=incomplete_customer)
     assert response.status_code == 422
+
+def test_health_endpoint():
+    response=client.get("/health_check")
+    assert response.status_code==200
+    assert response.json()=={"status":"healthy"}
+
+def test_model_info_endpoint():
+    response=client.get("/model-info")
+    assert response.status_code==200
+    assert response.json()=={"model_name":"RandomForestClassifier","model_version":"1.0.0","framework":"scikit-learn"}
