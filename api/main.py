@@ -1,8 +1,9 @@
 from fastapi import FastAPI
 from api.routes.prediction import router
-app=FastAPI(title="Customer Churn Prediction API",
-            description="API for predicting customer churn using Machine Learning",
-            version="1.0.0")
+from src.config.settings import APP_NAME,APP_DESCRIPTION,APP_VERSION
+app=FastAPI(title=APP_NAME,
+            description=APP_DESCRIPTION,
+            version=APP_VERSION)
 app.include_router(router)
 @app.get("/")
 def home():
