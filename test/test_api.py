@@ -63,3 +63,11 @@ def test_model_info_endpoint():
     response=client.get("/model-info")
     assert response.status_code==200
     assert response.json()=={"model_name":"RandomForestClassifier","model_version":"1.0.0","framework":"scikit-learn"}
+
+def test_prediction_server_error(monkeypatch):
+    def mock_predict_churn(customer_data):
+        raise Exception("Prediction Failed")
+        monkeypatch.setattr("api.routes.prediction.prediction_churn",mock_predict_churn)
+        response=client.post("/predict",json=sample_customer)
+        assert response.status_code == 500
+        assert response.json() == {"detail": "An unexpected error occurred during prediction."}
