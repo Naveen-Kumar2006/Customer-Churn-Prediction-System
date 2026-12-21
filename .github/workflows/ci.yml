@@ -1,22 +1,32 @@
 name: Customer Churn CI
+
 on:
   push:
     branches:
       - main
+
   pull_request:
     branches:
       - main
+
 jobs:
   test:
-    run-on:ubuntu-latest
+    runs-on: ubuntu-latest
+
     steps:
-      - name: checkout Repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
-      - name: Set up python 
+
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Install uv
+        run: pip install uv
+
       - name: Install Dependencies
         run: uv sync --all-groups
-      - name: Run tests
+
+      - name: Run Tests
         run: uv run python -m pytest -v
